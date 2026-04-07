@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bowen Arrow — Rebrand Concept</title>
+  <meta
+    name="description"
+    content="Premium rebrand concept for a handmade baby + lifestyle accessories shop."
+  />
+  <style>
+    :root {
+      --bg: #f8f2ec;
+      --bg-soft: #fffaf7;
+      --card: rgba(255,255,255,0.78);
+      --card-strong: rgba(255,255,255,0.92);
+      --text: #2d2623;
+      --muted: #76695f;
+      --line: rgba(45, 38, 35, 0.1);
+      --accent: #b98777;
+      --accent-deep: #8e6153;
+      --sage: #c6d1c0;
+      --blush: #efd8d1;
+      --sand: #ead8c5;
+      --shadow: 0 18px 60px rgba(74, 53, 43, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(239, 216, 209, 0.85), transparent 28%),
+        radial-gradient(circle at top right, rgba(198, 209, 192, 0.65), transparent 25%),
+        linear-gradient(180deg, #fcf7f2 0%, #f7efe8 60%, #f8f2ec 100%);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-shell {
+      padding: 18px 0 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, #fff, transparent 35%),
+        linear-gradient(145deg, var(--accent), var(--accent-deep));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.82);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: white;
+      cursor: pointer;
+    }
+
+    .mobile-panel {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 16px;
+    }
+
+    .mobile-panel.open {
+      display: block;
+    }
+
+    .mobile-panel a {
+      display: block;
+      padding: 12px 10px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    .mobile-panel a:hover {
+      background: rgba(185, 135, 119, 0.08);
+      color: var(--text);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.82);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .pill:hover,
+    .pill:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(74, 53, 43, 0.08);
+    }
+
+    .pill.primary {
+      background: linear-gradient(180deg, #c58f7f 0%, #ab7464 100%);
+      color: white;
+      border-color: transparent;
+    }
+
+    .pill.ghost {
+      background: rgba(255,255,255,0.55);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      align-items: stretch;
+      padding: 28px 0 18px;
+    }
+
+    .hero-copy,
+    .hero-visual {
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.95), rgba(255,255,255,0.82) 55%, rgba(255,255,255,0.72) 100%);
+      padding: clamp(28px, 4vw, 52px);
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(185, 135, 119, 0.1);
+      color: var(--accent-deep);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.04;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 5vw, 5.2rem);
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+    }
+
+    .lead {
+      margin-top: 18px;
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .trust-pill {
+      background: rgba(255,255,255,0.74);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 94px;
+    }
+
+    .trust-pill strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .trust-pill span {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .hero-visual {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+        linear-gradient(135deg, #dbc5b1, #f1dfd7 48%, #c7d1c0 100%);
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      min-height: 100%;
+    }
+
+    .mood-main,
+    .mood-stack > div,
+    .badge-card,
+    .mini-card,
+    .story-card,
+    .product-card,
+    .feature-card,
+    .policy-card,
+    .footer-card,
+    .shop-card,
+    .testimonial,
+    .builder-card,
+    .product-showcase,
+    .page-preview {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: 0 16px 40px rgba(96, 72, 61, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .mood-main {
+      border-radius: 28px;
+      padding: 22px;
+      display: grid;
+      align-content: end;
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mood-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.65), transparent 26%),
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,0.45), transparent 20%),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.18));
+      pointer-events: none;
+    }
+
+    .bead-arch {
+      position: absolute;
+      top: 34px;
+      left: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      width: calc(100% - 48px);
+    }
+
+    .bead {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      box-shadow:
+        inset 0 10px 16px rgba(255,255,255,0.5),
+        inset 0 -6px 10px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .bead.b1 { background: #d9b9ae; }
+    .bead.b2 { background: #b8c5b1; }
+    .bead.b3 { background: #d9ceb8; }
+    .bead.b4 { background: #f0e1d7; }
+    .bead.b5 { background: #b88a79; }
+    .bead.b6 { background: #d7c8c1; }
+
+    .mood-main h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mood-main p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 34ch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mood-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mood-stack > div {
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 206px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-orbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mini-orbs span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow:
+        inset 0 5px 8px rgba(255,255,255,0.5),
+        inset 0 -4px 6px rgba(0,0,0,0.04);
+    }
+
+    .section {
+      padding: 36px 0 10px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      margin: 10px 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .product-media {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255,255,255,0.9), transparent 25%),
+        linear-gradient(140deg, #ddc7b7, #f2e3da 50%, #ccd6c8 100%);
+      padding: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring,
+    .clip,
+    .reel,
+    .lanyard,
+    .wristlet {
+      position: relative;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,0.08));
+    }
+
+    .ring {
+      width: 160px;
+      height: 160px;
+      border: 20px solid #c89e8f;
+      border-radius: 50%;
+    }
+
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 40% 35%, rgba(255,255,255,0.9), transparent 30%),
+        linear-gradient(145deg, #d8b8ac, #b58171);
+    }
+
+    .clip {
+      width: 170px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c5d0bf, #dbc3b3);
+    }
+
+    .clip::before, .clip::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      box-shadow: inset 0 6px 10px rgba(255,255,255,0.6);
+    }
+
+    .clip::before { left: 18px; background: #d9b2a4; }
+    .clip::after  { right: 18px; background: #c0caab; }
+
+    .reel {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #d3c4b7, #bea48b);
+    }
+
+    .reel::before {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .lanyard {
+      width: 58px;
+      height: 170px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #c49a8b, #e8d4cb);
+    }
+
+    .lanyard::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff7f2;
+    }
+
+    .wristlet {
+      width: 170px;
+      height: 170px;
+      border: 18px solid #d3b29f;
+      border-radius: 50%;
+    }
+
+    .wristlet::before,
+    .wristlet::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      box-shadow: inset 0 4px 8px rgba(255,255,255,0.65);
+    }
+
+    .wristlet::before { left: -10px; background: #c6d1c0; }
+    .wristlet::after  { right: -10px; background: #d8b5a7; }
+
+    .product-body {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: rgba(185, 135, 119, 0.1);
+      color: var(--accent-deep);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .product-body h3 {
+      margin-top: 12px;
+      font-size: 1.15rem;
+    }
+
+    .product-body p {
+      margin: 10px 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      min-height: 78px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .feature-card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(185, 135, 119, 0.12);
+      color: var(--accent-deep);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card p,
+    .story-card p,
+    .policy-card p,
+    .testimonial p,
+    .shop-card p,
+    .builder-card p {
+      color: var(--muted);
+      line-height: 1.68;
+      margin: 10px 0 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 18px;
+    }
+
+    .story-card {
+      border-radius: 26px;
+      padding: 24px;
+    }
+
+    .portrait {
+      min-height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 28% 18%, rgba(255,255,255,0.8), transparent 22%),
+        linear-gradient(145deg, #d5b7aa, #f4e6de 52%, #c4d0be 100%);
+      position: relative;
+    }
+
+    .portrait::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.34);
+      top: 32px;
+      right: 30px;
+    }
+
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: auto 34px 30px 34px;
+      height: 140px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.38);
+    }
+
+    .quote {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .builder-card,
+    .page-preview,
+    .product-showcase,
+    .policy-card,
+    .shop-card,
+    .testimonial,
+    .footer-card {
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(185, 135, 119, 0.14);
+      font-weight: 700;
+      color: var(--accent-deep);
+    }
+
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .swatch {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.8);
+      box-shadow:
+        inset 0 8px 14px rgba(255,255,255,0.45),
+        0 12px 28px rgba(74, 53, 43, 0.08);
+    }
+
+    .preview-toggle {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #c58f7f 0%, #ab7464 100%);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 14px 28px rgba(171, 116, 100, 0.26);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 260ms ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 18px;
+    }
+
+    .product-gallery {
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(255,255,255,0.85), transparent 18%),
+        linear-gradient(145deg, #e1cfc0, #f8eee8 52%, #d6ded0 100%);
+      min-height: 460px;
+      position: relative;
+      padding: 26px;
+    }
+
+    .product-gallery .floating-chip {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.76);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .product-gallery .wristlet {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: 260px;
+      height: 260px;
+      border-width: 26px;
+    }
+
+    .gallery-thumbs {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-thumbs div {
+      height: 70px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.72);
+    }
+
+    .product-copy {
+      display: grid;
+      gap: 16px;
+    }
+
+    .product-showcase h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      margin-top: 12px;
+    }
+
+    .subtle {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .list-item {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex: 0 0 auto;
+    }
+
+    .option-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      width: 100%;
+      color: var(--text);
+      background: white;
+    }
+
+    .sticky-buy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--line);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .policy-card h4 {
+      font-size: 1.05rem;
+    }
+
+    .small {
+      font-size: 0.92rem;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shop-card h3 {
+      margin-top: 14px;
+      font-size: 1.2rem;
+    }
+
+    .shop-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(198, 209, 192, 0.42);
+      font-size: 0.78rem;
+      color: #53604f;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .social-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-strip div {
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 26% 18%, rgba(255,255,255,0.85), transparent 18%),
+        linear-gradient(145deg, #dbc2b5, #f0dfd6 52%, #cad3c4 100%);
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow: 0 16px 40px rgba(96, 72, 61, 0.08);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .footer {
+      padding: 30px 0 20px;
+    }
+
+    .footer-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      margin: 10px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45,38,35,0.12), transparent);
+      margin: 28px 0;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .story-grid,
+      .builder-grid,
+      .product-layout,
+      .footer-card {
+        grid-template-columns: 1fr;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .features,
+      .policy-grid,
+      .shop-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .trust-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-row,
+      .shop-grid,
+      .testimonial-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+
+      .social-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-shell {
+        padding-top: 12px;
+      }
+
+      .nav {
+        border-radius: 26px;
+      }
+
+      .hero-copy,
+      .hero-visual,
+      .mood-main,
+      .product-card,
+      .story-card,
+      .builder-card,
+      .page-preview,
+      .policy-card,
+      .footer-card {
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .social-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="container topbar">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Bowen Arrow home">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-copy">
+            <strong>Bowen Arrow</strong>
+            <span>Handmade personalized accessories for baby + beyond</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#shop">Shop</a>
+          <a href="#custom">Custom Orders</a>
+          <a href="#pages">Page Previews</a>
+          <a href="#story">About</a>
+          <a href="#policies">Policies</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="pill ghost" href="#pages">See Product Page</a>
+          <a class="pill primary" href="#custom">Create Your Own</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#shop">Shop</a>
+        <a href="#custom">Custom Orders</a>
+        <a href="#pages">Page Previews</a>
+        <a href="#story">About</a>
+        <a href="#policies">Policies</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <main id="top" class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Modern keepsakes • handmade with intention</div>
+          <h1>Thoughtfully made for babies, moms, and everyday gifting.</h1>
+          <p class="lead">
+            A softer, more premium take on Bowen Arrow: custom pacifier clips, teethers,
+            wristlets, badge reels, lanyards, and giftable accessories—designed to feel warm,
+            safe, and polished from the first click.
+          </p>
+
+          <div class="hero-actions">
+            <a class="pill primary" href="#shop">Shop Best Sellers</a>
+            <a class="pill" href="#custom">Build a Custom Piece</a>
+            <a class="pill" href="#pages">Preview All Page Types</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-pill">
+              <strong>Custom-first</strong>
+              <span>Make your accessory feel one of a kind with color and name personalization.</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Soft premium feel</strong>
+              <span>Less “craft shop,” more modern family brand with clearer hierarchy and trust.</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Built for gifting</strong>
+              <span>Stronger merchandising for moms, teachers, nurses, and baby essentials.</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Trust-forward</strong>
+              <span>Dedicated care, safety, shipping, return, privacy, and T&amp;C pages.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mood-grid">
+            <div class="mood-main">
+              <div class="bead-arch" aria-hidden="true">
+                <span class="bead b1"></span>
+                <span class="bead b2"></span>
+                <span class="bead b3"></span>
+                <span class="bead b4"></span>
+                <span class="bead b5"></span>
+                <span class="bead b6"></span>
+              </div>
+              <div>
+                <h3>Brand-led, not template-led</h3>
+                <p>
+                  Editorial spacing, softer neutrals, clearer product hierarchy, and a better
+                  mix of warmth + authority.
+                </p>
+              </div>
+            </div>
+
+            <div class="mood-stack">
+              <div>
+                <div class="badge">Palette</div>
+                <h3 style="margin-top:12px;">Muted, warm, trustworthy</h3>
+                <div class="mini-orbs" aria-hidden="true">
+                  <span style="background:#d8b5a7;"></span>
+                  <span style="background:#c6d1c0;"></span>
+                  <span style="background:#ead8c5;"></span>
+                  <span style="background:#f1e4db;"></span>
+                  <span style="background:#b78676;"></span>
+                </div>
+              </div>
+              <div>
+                <div class="badge">Positioning</div>
+                <h3 style="margin-top:12px;">Baby + beyond</h3>
+                <p style="margin-top:10px;color:var(--muted);line-height:1.65;">
+                  The visual system supports baby products, moms’ accessories, workday items,
+                  and giftable custom pieces under one cleaner brand umbrella.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shop">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Homepage concept</div>
+            <h2>Best sellers, merchandised like a real brand</h2>
+            <p>
+              Instead of a generic grid, the homepage highlights hero categories with more
+              emotion, clearer use cases, and more giftability.
+            </p>
+          </div>
+          <a class="pill ghost" href="#pages">See product page concept</a>
+        </div>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="product-media">
+              <div class="ring" aria-hidden="true"></div>
+            </div>
+            <div class="product-body">
+              <span class="badge">Baby Favorite</span>
+              <h3>Freezer Teethers</h3>
+              <p>
+                Relief-focused, photo-friendly, and merchandised as a must-have for teething
+                stages rather than just another product tile.
+              </p>
+              <div class="price-row">
+                <div class="price">$16</div>
+                <a class="pill" href="#pages">View mock page</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <div class="clip" aria-hidden="true"></div>
+            </div>
+            <div class="product-body">
+              <span class="badge">Customizable</span>
+              <h3>Pacifier Clips</h3>
+              <p>
+                Positioned with stronger lifestyle copy, personalized options, and clearer
+                care and safety info beside the purchase action.
+              </p>
+              <div class="price-row">
+                <div class="price">from $13</div>
+                <a class="pill" href="#custom">Customize</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <div class="reel" aria-hidden="true"></div>
+            </div>
+            <div class="product-body">
+              <span class="badge">For workdays</span>
+              <h3>Badge Reels</h3>
+              <p>
+                A more polished way to sell beyond baby: nurses, teachers, and office gifting
+                become deliberate customer segments.
+              </p>
+              <div class="price-row">
+                <div class="price">from $12</div>
+                <a class="pill" href="#collection-ideas">Browse use cases</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <div class="wristlet" aria-hidden="true"></div>
+            </div>
+            <div class="product-body">
+              <span class="badge">Top gift</span>
+              <h3>Wristlet Keychains</h3>
+              <p>
+                Presented as the everyday hands-free piece for moms, errands, and gifting—with
+                personalization front and center.
+              </p>
+              <div class="price-row">
+                <div class="price">from $15</div>
+                <a class="pill" href="#pages">View mock page</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="collection-ideas">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Collection landing pages</div>
+            <h2>Better category names sell better</h2>
+            <p>
+              “Kids” and “adult” are functional, but they do not merchandize well. These
+              category landing pages feel more premium and more specific.
+            </p>
+          </div>
+        </div>
+
+        <div class="shop-grid">
+          <article class="shop-card">
+            <span class="shop-badge">Baby essentials</span>
+            <h3>Pacifier clips, teethers, and soothing staples</h3>
+            <p>
+              A landing page built around the newborn-to-teething journey with trust cues,
+              safety notes, and gifting bundles.
+            </p>
+          </article>
+
+          <article class="shop-card">
+            <span class="shop-badge">For moms</span>
+            <h3>Wristlets, keychains, and everyday accessories</h3>
+            <p>
+              A cleaner destination for hands-free accessories that fit the life stage of the
+              core buyer.
+            </p>
+          </article>
+
+          <article class="shop-card">
+            <span class="shop-badge">Giftable workday picks</span>
+            <h3>Badge reels, lanyards, teacher and nurse gifts</h3>
+            <p>
+              A more intentional way to grow the non-baby side of the business without making
+              the brand feel scattered.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why this direction works</div>
+            <h2>Same business, stronger trust and better taste</h2>
+          </div>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="icon">✦</div>
+            <h3>Sharper value proposition</h3>
+            <p>
+              The homepage tells people what the brand is, who it is for, and why the products
+              matter before dumping them into a catalog.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="icon">◎</div>
+            <h3>Custom orders become the star</h3>
+            <p>
+              Custom is one of the most compelling parts of the business, so it gets its own
+              guided experience instead of feeling like a side link.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="icon">✓</div>
+            <h3>Trust becomes visible</h3>
+            <p>
+              Policy and care information move out of long FAQ blocks and into dedicated,
+              better-designed pages and product modules.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="custom">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Custom order concept</div>
+            <h2>The signature page your current site is missing</h2>
+            <p>
+              This turns the customization process into a guided funnel that feels fun and
+              premium instead of manual and text-heavy.
+            </p>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <article class="builder-card">
+            <span class="badge">Step-by-step builder</span>
+            <h3 style="margin-top:12px;">Create your own in four simple steps</h3>
+            <div class="step-list">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Choose your base product</strong>
+                  <p>Pacifier clip, teething ring, wristlet, badge reel, lanyard, or pen.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Pick bead colors</strong>
+                  <p>Show the bead palette visually so ordering feels intuitive, not guessy.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Add a name or word</strong>
+                  <p>Personalization feels like a feature, not buried form text.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <strong>Review timeline + place order</strong>
+                  <p>Turnaround, shipping, and care notes appear before checkout friction hits.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="builder-card">
+            <span class="badge">Visual bead picker</span>
+            <h3 style="margin-top:12px;">A better way to present color options</h3>
+            <p>
+              Instead of a plain reference page, the builder can use swatches and numbered bead
+              chips together. That preserves the current custom system while making it much more
+              usable.
+            </p>
+
+            <div class="color-row" aria-hidden="true">
+              <div class="swatch" style="background:#d6b1a3;"></div>
+              <div class="swatch" style="background:#c5d0bf;"></div>
+              <div class="swatch" style="background:#ebdac8;"></div>
+              <div class="swatch" style="background:#f2e5dc;"></div>
+              <div class="swatch" style="background:#b88573;"></div>
+              <div class="swatch" style="background:#d7c3ba;"></div>
+              <div class="swatch" style="background:#9fac9a;"></div>
+              <div class="swatch" style="background:#ccb19a;"></div>
+            </div>
+
+            <div class="quote">
+              “Choose your palette, add a name, and we’ll handcraft a piece that feels truly
+              yours.”
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="story">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">About page concept</div>
+            <h2>A founder story with more emotional weight</h2>
+            <p>
+              The new About page keeps the warmth of the current origin story, but gives it a
+              more elevated editorial layout.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-grid">
+          <div class="portrait" aria-hidden="true"></div>
+          <article class="story-card">
+            <span class="badge">Meet the founder</span>
+            <h3 style="margin-top:12px;">Made by a mom who wanted better options</h3>
+            <p>
+              This page would spotlight Cara’s story, why the business started, and how the
+              brand expanded from pacifier clips into a broader line of personalized accessories.
+            </p>
+            <div class="quote">
+              “What started after becoming a mom grows into a cleaner, more trusted handmade
+              brand for baby essentials, custom gifts, and everyday accessories.”
+            </div>
+            <p>
+              The visual treatment makes the story feel intentional and premium instead of like
+              a blog post pasted onto a template.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="pages">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Page previews</div>
+            <h2>Homepage, product page, and policy layer</h2>
+            <p>
+              These are the three templates I’d build first because they shape almost the whole
+              store experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="page-preview">
+          <div class="preview-toggle" role="tablist" aria-label="Page type preview">
+            <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">Homepage</button>
+            <button class="tab-btn" data-tab="product" role="tab" aria-selected="false">Product Page</button>
+            <button class="tab-btn" data-tab="policy" role="tab" aria-selected="false">Policies / T&amp;Cs</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-home" role="tabpanel">
+            <div class="shop-grid">
+              <article class="shop-card">
+                <span class="shop-badge">Hero</span>
+                <h3>Clear headline + two CTAs</h3>
+                <p>
+                  “Shop Best Sellers” and “Create Your Own” become the main conversion paths,
+                  instead of leaving the homepage directionless.
+                </p>
+              </article>
+              <article class="shop-card">
+                <span class="shop-badge">Trust</span>
+                <h3>Why parents trust us</h3>
+                <p>
+                  Materials, care guidance, handmade details, and policy visibility are grouped
+                  in a single reassurance band.
+                </p>
+              </article>
+              <article class="shop-card">
+                <span class="shop-badge">Social proof</span>
+                <h3>Reviews + gifting use cases</h3>
+                <p>
+                  Reviews, user photos, and “shop by occasion” content bring more emotion to the
+                  homepage than the current layout.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-product" role="tabpanel">
+            <div class="product-layout">
+              <div class="product-gallery">
+                <div class="floating-chip">Best seller • customizable</div>
+                <div class="wristlet" aria-hidden="true"></div>
+                <div class="gallery-thumbs" aria-hidden="true">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+
+              <div class="product-copy">
+                <article class="product-showcase">
+                  <span class="badge">Product page concept</span>
+                  <h3>Custom Wristlet Keychain</h3>
+                  <p class="subtle">
+                    Hands-free, giftable, and customizable. A stronger product layout separates
+                    benefit-driven copy, materials, care, and safety information into scannable
+                    blocks.
+                  </p>
+
+                  <div class="list">
+                    <div class="list-item"><span class="dot"></span><span>Hero benefit first: hands-free for moms, errands, and daily carry.</span></div>
+                    <div class="list-item"><span class="dot"></span><span>Customization sits near the buy button instead of buried in text.</span></div>
+                    <div class="list-item"><span class="dot"></span><span>Materials and care live in a clean accordion or bullet module.</span></div>
+                    <div class="list-item"><span class="dot"></span><span>Warnings and not-a-teether language are visible but not overwhelming.</span></div>
+                  </div>
+                </article>
+
+                <div class="options">
+                  <div class="option-card">
+                    <strong>Personalization</strong>
+                    <select class="select" aria-label="Personalization">
+                      <option>Add a name or word (+$5)</option>
+                      <option>No personalization</option>
+                    </select>
+                  </div>
+                  <div class="option-card">
+                    <strong>Palette</strong>
+                    <select class="select" aria-label="Palette">
+                      <option>Blush + Sand</option>
+                      <option>Sage + Cream</option>
+                      <option>Warm Neutral Mix</option>
+                      <option>Custom color notes</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="sticky-buy">
+                  <div>
+                    <div class="muted small">Starting at</div>
+                    <strong style="font-size:1.25rem;">$15.00</strong>
+                  </div>
+                  <a class="pill primary" href="#contact">Add to Cart</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-policy" role="tabpanel">
+            <div class="policy-grid">
+              <article class="policy-card">
+                <span class="badge">Shipping policy</span>
+                <h4 style="margin-top:12px;">Easy-to-scan order expectations</h4>
+                <p>
+                  Processing time, domestic shipping scope, free-shipping threshold, delivery
+                  notes, and address-change rules should live on a real standalone page.
+                </p>
+              </article>
+              <article class="policy-card">
+                <span class="badge">Returns &amp; refunds</span>
+                <h4 style="margin-top:12px;">Cleaner policy presentation</h4>
+                <p>
+                  A dedicated returns page feels more trustworthy than burying all-sales-final
+                  language inside an FAQ block.
+                </p>
+              </article>
+              <article class="policy-card">
+                <span class="badge">Safety &amp; care</span>
+                <h4 style="margin-top:12px;">A trust page that does real work</h4>
+                <p>
+                  Care instructions, use guidance, material notes, and safety disclaimers should
+                  support buying confidence and reduce customer service questions.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="policies">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Footer and trust layer</div>
+            <h2>The pages that make the brand feel legitimate</h2>
+            <p>
+              This is where the new site stops feeling like a small catalog and starts feeling
+              like a polished direct-to-consumer brand.
+            </p>
+          </div>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <h4>Shipping Policy</h4>
+            <p class="small">
+              Clear turnaround, domestic shipping scope, free-shipping threshold, and delivery
+              disclaimers.
+            </p>
+          </article>
+          <article class="policy-card">
+            <h4>Returns &amp; Refunds</h4>
+            <p class="small">
+              Cleaner explanation of final-sale categories and customer support expectations.
+            </p>
+          </article>
+          <article class="policy-card">
+            <h4>Safety &amp; Care</h4>
+            <p class="small">
+              Washing, wood-care, storage, wear-check, and supervised-use guidance in one place.
+            </p>
+          </article>
+          <article class="policy-card">
+            <h4>Privacy Policy</h4>
+            <p class="small">
+              Standard ecommerce privacy content, much easier to find than on the current site.
+            </p>
+          </article>
+          <article class="policy-card">
+            <h4>Terms &amp; Conditions</h4>
+            <p class="small">
+              Order terms, personalization expectations, shipping limitations, and legal basics.
+            </p>
+          </article>
+          <article class="policy-card">
+            <h4>Accessibility</h4>
+            <p class="small">
+              A simple page that helps the site feel more mature and future-proof.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Social + reviews section</div>
+            <h2>More warmth, more proof, more giftability</h2>
+          </div>
+        </div>
+
+        <div class="social-strip" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+
+        <div style="height:16px;"></div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <span class="badge">Review highlight</span>
+            <p>
+              “This would be the kind of review module that instantly tells new customers the
+              products are cute, functional, and thoughtfully made.”
+            </p>
+          </article>
+          <article class="testimonial">
+            <span class="badge">Gifting angle</span>
+            <p>
+              “Perfect for baby showers, teachers, nurses, or a personalized everyday gift” can
+              become a recurring merchandising message.
+            </p>
+          </article>
+          <article class="testimonial">
+            <span class="badge">Use-case copy</span>
+            <p>
+              Product pages and collection pages should talk about life moments, not just item
+              names and dropdowns.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer" id="contact">
+        <div class="divider"></div>
+        <div class="footer-card">
+          <div>
+            <div class="eyebrow">Bowen Arrow</div>
+            <h2 style="margin-top:16px;">A warmer, more premium next chapter</h2>
+            <p class="lead" style="margin-top:16px;">
+              This concept keeps the handmade heart of the brand but makes it feel far more
+              polished, trustworthy, and scalable.
+            </p>
+            <div class="hero-actions" style="margin-top:20px;">
+              <a class="pill primary" href="#top">Back to top</a>
+              <a class="pill" href="#pages">Review page previews</a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div>
+              <strong>Shop</strong>
+              <a href="#shop">Best Sellers</a>
+              <a href="#custom">Custom Orders</a>
+              <a href="#collection-ideas">Collections</a>
+            </div>
+            <div>
+              <strong>Brand</strong>
+              <a href="#story">About</a>
+              <a href="#pages">Product Template</a>
+              <a href="#policies">Trust Pages</a>
+            </div>
+            <div>
+              <strong>Support</strong>
+              <a href="#policies">Shipping Policy</a>
+              <a href="#policies">Returns &amp; Refunds</a>
+              <a href="#policies">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById("menuToggle");
+      const mobilePanel = document.getElementById("mobilePanel");
+
+      if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = mobilePanel.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobilePanel.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobilePanel.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      const buttons = document.querySelectorAll(".tab-btn");
+      const panels = {
+        home: document.getElementById("tab-home"),
+        product: document.getElementById("tab-product"),
+        policy: document.getElementById("tab-policy")
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tab = button.dataset.tab;
+
+          buttons.forEach((btn) => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-selected", "false");
+          });
+
+          Object.values(panels).forEach((panel) => panel.classList.remove("active"));
+
+          button.classList.add("active");
+          button.setAttribute("aria-selected", "true");
+
+          if (panels[tab]) {
+            panels[tab].classList.add("active");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
